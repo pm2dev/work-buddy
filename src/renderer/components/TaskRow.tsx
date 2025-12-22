@@ -59,24 +59,25 @@ const TaskRow: React.FC<TaskRowProps> = ({
     <div
       style={{
         display: 'flex',
-        borderBottom: '1px solid #e0e0e0',
-        backgroundColor: isSelected ? '#f0f4ff' : 'white',
-        transition: 'background-color 0.1s'
+        borderBottom: '0.5px solid var(--separator)',
+        backgroundColor: isSelected ? 'var(--selection-bg)' : 'var(--bg-primary)',
+        transition: 'background-color 0.15s ease'
       }}
     >
       {/* Row Number */}
       <div
         style={{
           width: '50px',
-          padding: '0.5rem',
-          borderRight: '1px solid #e0e0e0',
+          padding: 'var(--spacing-sm)',
+          borderRight: '0.5px solid var(--separator)',
           textAlign: 'center',
-          fontSize: '0.85rem',
-          color: '#666',
+          fontSize: 'var(--font-size-label)',
+          color: 'var(--text-tertiary)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: isSelected ? '#f0f4ff' : '#fafafa'
+          gap: 'var(--spacing-xs)',
+          backgroundColor: isSelected ? 'var(--selection-bg)' : 'var(--bg-primary)'
         }}
       >
         <span>{rowIndex + 1}</span>
@@ -85,23 +86,24 @@ const TaskRow: React.FC<TaskRowProps> = ({
             e.stopPropagation();
             onDelete();
           }}
+          className="btn-text"
           style={{
-            marginLeft: '0.25rem',
-            padding: '0.125rem 0.375rem',
-            fontSize: '0.75rem',
-            backgroundColor: '#ff4444',
-            color: 'white',
-            border: 'none',
-            borderRadius: '3px',
-            cursor: 'pointer',
-            opacity: 0.7
+            fontSize: 'var(--font-size-label)',
+            color: 'var(--text-tertiary)',
+            padding: '2px 4px',
+            minWidth: 'auto',
+            minHeight: 'auto',
+            opacity: 0.6
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.opacity = '1';
+            e.currentTarget.style.color = 'var(--text-secondary)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.opacity = '0.7';
+            e.currentTarget.style.opacity = '0.6';
+            e.currentTarget.style.color = 'var(--text-tertiary)';
           }}
+          title="Delete row"
         >
           ×
         </button>
@@ -115,9 +117,9 @@ const TaskRow: React.FC<TaskRowProps> = ({
             key={column.key}
             style={{
               width: `${columnWidths[column.key]}px`,
-              borderRight: '1px solid #e0e0e0',
+              borderRight: '0.5px solid var(--separator)',
               minHeight: '2rem',
-              backgroundColor: isCellSelected ? '#e8edff' : 'transparent'
+              backgroundColor: isCellSelected ? 'var(--selection-bg)' : 'transparent'
             }}
           >
             <EditableCell

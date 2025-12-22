@@ -96,7 +96,13 @@ const TaskList: React.FC<TaskListProps> = ({ project, onBack }) => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+      <div style={{ 
+        display: 'flex', 
+        justifyContent: 'center', 
+        alignItems: 'center', 
+        height: '100vh',
+        color: 'var(--text-secondary)'
+      }}>
         <div>Loading tasks...</div>
       </div>
     );
@@ -105,43 +111,39 @@ const TaskList: React.FC<TaskListProps> = ({ project, onBack }) => {
   const totalWidth = Object.values(columnWidths).reduce((sum, width) => sum + width, 0) + 50; // +50 for row number column
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', backgroundColor: '#f5f5f5' }}>
-      {/* Header */}
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      height: '100vh', 
+      backgroundColor: 'var(--bg-secondary)'
+    }}>
+      {/* Toolbar Header */}
       <div style={{
-        backgroundColor: 'white',
-        padding: '1rem 1.5rem',
-        borderBottom: '1px solid #e0e0e0',
+        backgroundColor: 'var(--bg-primary)',
+        padding: 'var(--spacing-md) var(--spacing-lg)',
+        borderBottom: '0.5px solid var(--separator)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center'
       }}>
-        <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-md)' }}>
           <button
             onClick={onBack}
-            style={{
-              padding: '0.5rem 1rem',
-              marginRight: '1rem',
-              backgroundColor: '#f5f5f5',
-              border: '1px solid #ddd',
-              borderRadius: '4px',
-              cursor: 'pointer'
-            }}
+            className="btn-secondary"
           >
             ← Back
           </button>
-          <h1 style={{ display: 'inline', fontSize: '1.5rem', color: '#333' }}>{project.name}</h1>
+          <h1 style={{ 
+            display: 'inline',
+            fontSize: 'var(--font-size-title)',
+            fontWeight: 'var(--font-weight-semibold)'
+          }}>
+            {project.name}
+          </h1>
         </div>
         <button
           onClick={handleAddRow}
-          style={{
-            padding: '0.5rem 1rem',
-            backgroundColor: '#667eea',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer',
-            fontWeight: '500'
-          }}
+          className="btn-primary"
         >
           + Add Task
         </button>
@@ -153,7 +155,7 @@ const TaskList: React.FC<TaskListProps> = ({ project, onBack }) => {
         style={{
           flex: 1,
           overflow: 'auto',
-          backgroundColor: 'white'
+          backgroundColor: 'var(--bg-primary)'
         }}
       >
         <div style={{ width: `${totalWidth}px`, minWidth: '100%' }}>
@@ -163,16 +165,18 @@ const TaskList: React.FC<TaskListProps> = ({ project, onBack }) => {
             position: 'sticky',
             top: 0,
             zIndex: 10,
-            backgroundColor: '#f8f9fa',
-            borderBottom: '2px solid #dee2e6'
+            backgroundColor: 'var(--bg-primary)',
+            borderBottom: '0.5px solid var(--separator)'
           }}>
             <div style={{
               width: '50px',
-              padding: '0.75rem',
-              borderRight: '1px solid #dee2e6',
-              fontWeight: '600',
-              backgroundColor: '#f8f9fa',
-              textAlign: 'center'
+              padding: 'var(--spacing-sm)',
+              borderRight: '0.5px solid var(--separator)',
+              fontWeight: 'var(--font-weight-semibold)',
+              backgroundColor: 'var(--bg-primary)',
+              textAlign: 'center',
+              fontSize: 'var(--font-size-label)',
+              color: 'var(--text-secondary)'
             }}>
               #
             </div>
@@ -181,12 +185,14 @@ const TaskList: React.FC<TaskListProps> = ({ project, onBack }) => {
                 key={column.key}
                 style={{
                   width: `${columnWidths[column.key]}px`,
-                  padding: '0.75rem',
-                  borderRight: '1px solid #dee2e6',
-                  fontWeight: '600',
-                  backgroundColor: '#f8f9fa',
+                  padding: 'var(--spacing-sm)',
+                  borderRight: '0.5px solid var(--separator)',
+                  fontWeight: 'var(--font-weight-semibold)',
+                  backgroundColor: 'var(--bg-primary)',
                   position: 'relative',
-                  userSelect: 'none'
+                  userSelect: 'none',
+                  fontSize: 'var(--font-size-label)',
+                  color: 'var(--text-secondary)'
                 }}
               >
                 {column.label}

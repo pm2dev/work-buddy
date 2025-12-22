@@ -30,22 +30,26 @@ const NewProjectForm: React.FC<NewProjectFormProps> = ({ onSubmit, onCancel }) =
       justifyContent: 'center',
       alignItems: 'center',
       height: '100vh',
-      padding: '2rem'
+      padding: 'var(--spacing-lg)',
+      backgroundColor: 'var(--bg-secondary)'
     }}>
       <div style={{
-        backgroundColor: 'white',
-        padding: '2rem',
-        borderRadius: '8px',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
         width: '100%',
-        maxWidth: '500px'
+        maxWidth: '500px',
+        backgroundColor: 'var(--bg-primary)',
+        padding: 'var(--spacing-xl)',
+        borderRadius: '8px'
       }}>
-        <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: '#333' }}>
+        <h2 style={{ 
+          fontSize: 'var(--font-size-title)',
+          fontWeight: 'var(--font-weight-semibold)',
+          marginBottom: 'var(--spacing-lg)'
+        }}>
           Create New Project
         </h2>
         <form onSubmit={handleSubmit}>
-          <div style={{ marginBottom: '1rem' }}>
-            <label style={{ display: 'block', marginBottom: '0.5rem', color: '#666', fontWeight: '500' }}>
+          <div style={{ marginBottom: 'var(--spacing-md)' }}>
+            <label>
               Project Name *
             </label>
             <input
@@ -54,20 +58,10 @@ const NewProjectForm: React.FC<NewProjectFormProps> = ({ onSubmit, onCancel }) =
               onChange={(e) => setName(e.target.value)}
               required
               autoFocus
-              style={{
-                width: '100%',
-                padding: '0.75rem',
-                fontSize: '1rem',
-                border: '1px solid #ddd',
-                borderRadius: '4px',
-                outline: 'none'
-              }}
-              onFocus={(e) => e.target.style.borderColor = '#667eea'}
-              onBlur={(e) => e.target.style.borderColor = '#ddd'}
             />
           </div>
-          <div style={{ marginBottom: '1.5rem' }}>
-            <label style={{ display: 'block', marginBottom: '0.5rem', color: '#666', fontWeight: '500' }}>
+          <div style={{ marginBottom: 'var(--spacing-lg)' }}>
+            <label>
               Description
             </label>
             <textarea
@@ -75,50 +69,27 @@ const NewProjectForm: React.FC<NewProjectFormProps> = ({ onSubmit, onCancel }) =
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
               style={{
-                width: '100%',
-                padding: '0.75rem',
-                fontSize: '1rem',
-                border: '1px solid #ddd',
-                borderRadius: '4px',
-                outline: 'none',
                 resize: 'vertical',
                 fontFamily: 'inherit'
               }}
-              onFocus={(e) => e.target.style.borderColor = '#667eea'}
-              onBlur={(e) => e.target.style.borderColor = '#ddd'}
             />
           </div>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+          <div style={{ 
+            display: 'flex', 
+            gap: 'var(--spacing-md)', 
+            justifyContent: 'flex-end' 
+          }}>
             <button
               type="button"
               onClick={onCancel}
-              style={{
-                padding: '0.75rem 1.5rem',
-                fontSize: '1rem',
-                backgroundColor: '#f5f5f5',
-                color: '#333',
-                border: '1px solid #ddd',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontWeight: '500'
-              }}
+              className="btn-secondary"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              style={{
-                padding: '0.75rem 1.5rem',
-                fontSize: '1rem',
-                backgroundColor: isSubmitting ? '#ccc' : '#667eea',
-                color: 'white',
-                border: 'none',
-                borderRadius: '6px',
-                cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                fontWeight: '500',
-                opacity: isSubmitting ? 0.6 : 1
-              }}
+              className="btn-primary"
             >
               {isSubmitting ? 'Creating...' : 'Create Project'}
             </button>

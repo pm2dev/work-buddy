@@ -41,7 +41,13 @@ const ProjectSelection: React.FC<ProjectSelectionProps> = ({ onProjectSelect }) 
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
+      <div style={{ 
+        display: 'flex', 
+        justifyContent: 'center', 
+        alignItems: 'center', 
+        height: '100vh',
+        color: 'var(--text-secondary)'
+      }}>
         <div>Loading projects...</div>
       </div>
     );
@@ -57,26 +63,41 @@ const ProjectSelection: React.FC<ProjectSelectionProps> = ({ onProjectSelect }) 
   }
 
   return (
-    <div style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: '2rem', color: '#333' }}>Work Buddy</h1>
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      height: '100vh',
+      backgroundColor: 'var(--bg-secondary)'
+    }}>
+      {/* Toolbar Header */}
+      <div style={{
+        backgroundColor: 'var(--bg-primary)',
+        padding: 'var(--spacing-md) var(--spacing-lg)',
+        borderBottom: '0.5px solid var(--separator)',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+      }}>
+        <h1>Work Buddy</h1>
         <button
           onClick={() => setShowNewProjectForm(true)}
-          style={{
-            padding: '0.75rem 1.5rem',
-            fontSize: '1rem',
-            backgroundColor: '#667eea',
-            color: 'white',
-            border: 'none',
-            borderRadius: '6px',
-            cursor: 'pointer',
-            fontWeight: '500'
-          }}
+          className="btn-primary"
         >
           + New Project
         </button>
       </div>
-      <ProjectList projects={projects} onProjectSelect={onProjectSelect} />
+
+      {/* Content Area */}
+      <div style={{ 
+        flex: 1, 
+        overflow: 'auto',
+        padding: 'var(--spacing-lg)',
+        maxWidth: '1200px',
+        width: '100%',
+        margin: '0 auto'
+      }}>
+        <ProjectList projects={projects} onProjectSelect={onProjectSelect} />
+      </div>
     </div>
   );
 };

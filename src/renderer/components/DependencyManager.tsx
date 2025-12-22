@@ -59,34 +59,61 @@ const DependencyManager: React.FC<DependencyManagerProps> = ({
   );
 
   if (loading) {
-    return <div>Loading dependencies...</div>;
+    return (
+      <div style={{ 
+        padding: 'var(--spacing-md)',
+        color: 'var(--text-secondary)'
+      }}>
+        Loading dependencies...
+      </div>
+    );
   }
 
   return (
-    <div style={{ padding: '1rem' }}>
-      <h3 style={{ marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: '600' }}>
+    <div style={{ padding: 'var(--spacing-md)' }}>
+      <h3 style={{ 
+        marginBottom: 'var(--spacing-sm)',
+        fontSize: 'var(--font-size-body)',
+        fontWeight: 'var(--font-weight-semibold)'
+      }}>
         Dependencies
       </h3>
       {dependencies.length === 0 ? (
-        <p style={{ fontSize: '0.85rem', color: '#666' }}>No dependencies</p>
+        <p style={{ 
+          fontSize: 'var(--font-size-body)',
+          color: 'var(--text-tertiary)'
+        }}>
+          No dependencies
+        </p>
       ) : (
-        <ul style={{ listStyle: 'none', padding: 0, marginBottom: '0.5rem' }}>
+        <ul style={{ 
+          listStyle: 'none', 
+          padding: 0, 
+          marginBottom: 'var(--spacing-sm)'
+        }}>
           {dependencies.map((dep) => {
             const dependsOnTask = allTasks.find(t => t.id === dep.depends_on_task_id);
             return (
-              <li key={dep.id} style={{ marginBottom: '0.25rem', fontSize: '0.85rem' }}>
-                {dependsOnTask?.name || `Task #${dep.depends_on_task_id}`}
+              <li 
+                key={dep.id} 
+                style={{ 
+                  marginBottom: 'var(--spacing-xs)',
+                  fontSize: 'var(--font-size-body)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 'var(--spacing-sm)'
+                }}
+              >
+                <span>{dependsOnTask?.name || `Task #${dep.depends_on_task_id}`}</span>
                 <button
                   onClick={() => handleRemoveDependency(dep.id)}
+                  className="btn-text"
                   style={{
-                    marginLeft: '0.5rem',
-                    padding: '0.125rem 0.375rem',
-                    fontSize: '0.75rem',
-                    backgroundColor: '#ff4444',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '3px',
-                    cursor: 'pointer'
+                    fontSize: 'var(--font-size-label)',
+                    color: 'var(--text-secondary)',
+                    padding: '2px 6px',
+                    minWidth: 'auto',
+                    minHeight: 'auto'
                   }}
                 >
                   Remove
@@ -105,10 +132,7 @@ const DependencyManager: React.FC<DependencyManagerProps> = ({
             }
           }}
           style={{
-            padding: '0.25rem 0.5rem',
-            fontSize: '0.85rem',
-            border: '1px solid #ddd',
-            borderRadius: '4px'
+            fontSize: 'var(--font-size-body)'
           }}
         >
           <option value="">Add dependency...</option>

@@ -11,52 +11,68 @@ const ProjectList: React.FC<ProjectListProps> = ({ projects, onProjectSelect }) 
     return (
       <div style={{
         textAlign: 'center',
-        padding: '4rem 2rem',
-        color: '#666'
+        padding: 'var(--spacing-xl) var(--spacing-md)',
+        color: 'var(--text-secondary)'
       }}>
-        <p style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>No projects yet</p>
-        <p>Create your first project to get started!</p>
+        <p style={{ 
+          fontSize: 'var(--font-size-title)', 
+          marginBottom: 'var(--spacing-md)',
+          fontWeight: 'var(--font-weight-semibold)'
+        }}>
+          No projects yet
+        </p>
+        <p style={{ color: 'var(--text-tertiary)' }}>
+          Create your first project to get started!
+        </p>
       </div>
     );
   }
 
   return (
     <div style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-      gap: '1.5rem'
+      backgroundColor: 'var(--bg-primary)',
+      borderRadius: '8px',
+      overflow: 'hidden'
     }}>
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <div
           key={project.id}
           onClick={() => onProjectSelect(project)}
           style={{
-            backgroundColor: 'white',
-            padding: '1.5rem',
-            borderRadius: '8px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+            padding: 'var(--spacing-md) var(--spacing-lg)',
             cursor: 'pointer',
-            transition: 'transform 0.2s, box-shadow 0.2s',
-            border: '1px solid #e0e0e0'
+            transition: 'background-color 0.15s ease',
+            borderBottom: index < projects.length - 1 ? '0.5px solid var(--separator)' : 'none',
+            backgroundColor: 'var(--bg-primary)'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-2px)';
-            e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
+            e.currentTarget.style.backgroundColor = 'var(--hover-bg)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+            e.currentTarget.style.backgroundColor = 'var(--bg-primary)';
           }}
         >
-          <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#333' }}>
+          <h2 style={{ 
+            marginBottom: 'var(--spacing-xs)',
+            fontSize: 'var(--font-size-body)',
+            fontWeight: 'var(--font-weight-semibold)'
+          }}>
             {project.name}
           </h2>
           {project.description && (
-            <p style={{ color: '#666', fontSize: '0.9rem', marginBottom: '1rem' }}>
+            <p style={{ 
+              color: 'var(--text-secondary)', 
+              fontSize: 'var(--font-size-body)',
+              marginBottom: 'var(--spacing-sm)',
+              lineHeight: 1.4
+            }}>
               {project.description}
             </p>
           )}
-          <div style={{ fontSize: '0.85rem', color: '#999' }}>
+          <div style={{ 
+            fontSize: 'var(--font-size-label)', 
+            color: 'var(--text-tertiary)'
+          }}>
             Created: {new Date(project.created_at).toLocaleDateString()}
           </div>
         </div>

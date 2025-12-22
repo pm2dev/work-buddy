@@ -67,18 +67,20 @@ const EditableCell: React.FC<EditableCellProps> = ({
         style={{
           width: '100%',
           height: '100%',
-          padding: '0.5rem',
-          border: '2px solid #667eea',
+          padding: 'var(--spacing-sm)',
+          border: '1px solid var(--accent-blue)',
           outline: 'none',
-          fontSize: '0.9rem',
-          fontFamily: 'inherit'
+          fontSize: 'var(--font-size-body)',
+          fontFamily: 'inherit',
+          borderRadius: '2px',
+          boxShadow: '0 0 0 3px var(--focus-ring)'
         }}
       />
     );
   }
 
   const displayValue = value === null || value === '' ? (
-    <span style={{ color: '#999', fontStyle: 'italic' }}>{placeholder || '—'}</span>
+    <span style={{ color: 'var(--text-tertiary)' }}>{placeholder || '—'}</span>
   ) : (
     value
   );
@@ -89,15 +91,16 @@ const EditableCell: React.FC<EditableCellProps> = ({
       style={{
         width: '100%',
         height: '100%',
-        padding: '0.5rem',
+        padding: 'var(--spacing-sm)',
         cursor: 'text',
         display: 'flex',
         alignItems: 'center',
-        fontSize: '0.9rem',
-        minHeight: '2rem'
+        fontSize: 'var(--font-size-body)',
+        minHeight: '2rem',
+        transition: 'background-color 0.15s ease'
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = '#f8f9fa';
+        e.currentTarget.style.backgroundColor = 'var(--hover-bg)';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.backgroundColor = 'transparent';
