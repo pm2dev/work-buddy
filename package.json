@@ -1,0 +1,34 @@
+{
+  "name": "work-buddy",
+  "version": "1.0.0",
+  "description": "A minimal Electron application",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc && npm run build:renderer && npm run copy:html",
+    "build:renderer": "esbuild src/renderer/index.tsx --bundle --outfile=dist/renderer.js --format=iife --platform=browser --target=es2020",
+    "copy:html": "mkdir -p dist/renderer && cp src/renderer/index.html dist/renderer/index.html",
+    "postinstall": "@electron/rebuild",
+    "start": "npm run build && electron .",
+    "dev": "tsc --watch & esbuild src/renderer/index.tsx --bundle --outfile=dist/renderer.js --format=iife --platform=browser --target=es2020 --watch & npm run copy:html & electron ."
+  },
+  "keywords": [
+    "electron"
+  ],
+  "author": "Rob Garcia",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "electron": "^31.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.2",
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.0.0"
+  }
+}
